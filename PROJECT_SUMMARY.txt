@@ -1,0 +1,97 @@
+═══════════════════════════════════════════════════════════════════════════
+  AetherOrchestrate v0.1.0 — Project Summary
+═══════════════════════════════════════════════════════════════════════════
+
+  A Falsification-First Investigation of Decentralized Orchestration
+  in the Aether Family
+
+  Version   : 2.0.0
+  Date      : 2026-11-09
+  Record ID : AETHERORCHESTRATE-02
+  Author    : Samir Baladi (gitdeeper@gmail.com)
+  ORCID     : 0009-0003-8903-0029
+  License   : MIT (code) + CC-BY-4.0 (docs)
+
+───────────────────────────────────────────────────────────────────────────
+  STATUS
+───────────────────────────────────────────────────────────────────────────
+
+  Formal Architecture Proposal — no implementation, no tests, no experiments.
+
+───────────────────────────────────────────────────────────────────────────
+  CENTRAL QUESTION
+───────────────────────────────────────────────────────────────────────────
+
+  Is there a body of task-decomposition, assignment, scheduling,
+  dependency-tracking, and routing requirements for multi-agent software
+  ecosystems that (i) is not already specified by the six existing
+  dimensions, (ii) is not reducible to verification or to governance,
+  (iii) can be specified without reintroducing a central authority, and
+  (iv) yields an observable benefit over existing mechanisms?
+
+───────────────────────────────────────────────────────────────────────────
+  THE SEVEN FUNCTIONAL DIMENSIONS
+───────────────────────────────────────────────────────────────────────────
+
+  1. AetherGit         — Storage and versioning
+  2. AetherFlow        — Integration and post-merge verification
+  3. AetherProof       — Specification and structured evidence
+  4. AetherMesh        — Distribution and eventual consistency
+  5. AetherGovern      — Authority and policy
+  6. AetherRuntime     — Monitoring and runtime assurance
+  7. AetherOrchestrate — Orchestration (this project, provisional)
+
+───────────────────────────────────────────────────────────────────────────
+  THE FIVE ORCHESTRATE LAYERS (HYPOTHESIS)
+───────────────────────────────────────────────────────────────────────────
+
+  L1. Decomposition     — How is a goal broken into tasks?
+  L2. Assignment        — Which agent executes each task?
+  L3. Scheduling        — When does each task run?
+  L4. Dependency Track. — What are the dependencies between tasks?
+  L5. Routing           — How is each task routed to its executor?
+
+───────────────────────────────────────────────────────────────────────────
+  FAILURE CONDITIONS (F1–F5)
+───────────────────────────────────────────────────────────────────────────
+
+  F1  Non-redundancy            — Not falsified
+  F2  Orthogonality to verif.   — Not falsified (narrowly)
+  F3  Boundary with governance  — Not falsified (decentralized setting)
+  F4  Decentralizability        — Not falsified (with residuals)
+  F5  Observable benefit        — UNTESTED
+
+───────────────────────────────────────────────────────────────────────────
+  PROPOSITIONS (P1–P2)
+───────────────────────────────────────────────────────────────────────────
+
+  P1  Determinism of Local Decomposition  — Proof sketch
+  P2  Irreducible Coordination Window     — Proof sketch
+
+───────────────────────────────────────────────────────────────────────────
+  WHAT THIS PROJECT DOES NOT SUPPORT
+───────────────────────────────────────────────────────────────────────────
+
+  - Real-world deployment (not evaluated)
+  - Causal claims (argument only)
+  - Machine-checked proofs (P1–P2 are proof sketches)
+  - An implementation (none is claimed)
+  - A commitment to a project structure (single, dual, triple, quadruple,
+    or integration protocol — all undetermined)
+
+───────────────────────────────────────────────────────────────────────────
+  LINKS
+───────────────────────────────────────────────────────────────────────────
+
+  GitHub    : https://github.com/gitdeeper15/aetherorchestrate
+  GitLab    : https://gitlab.com/gitdeeper15/aetherorchestrate
+  Codeberg  : https://codeberg.org/gitdeeper15/aetherorchestrate
+  Bitbucket : https://bitbucket.org/gitdeeper15/aetherorchestrate
+  Website   : https://aetherorchestrate.netlify.app
+  ORCID     : https://orcid.org/0009-0003-8903-0029
+  Zenodo    : https://doi.org/10.5281/zenodo.24095399
+  Figshare  : https://doi.org/10.6084/m9.figshare.34963687
+
+───────────────────────────────────────────────────────────────────────────
+  "AetherOrchestrate is a candidate, not a result."
+═══════════════════════════════════════════════════════════════════════════

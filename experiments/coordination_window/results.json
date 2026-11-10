@@ -1,0 +1,37 @@
+{
+  "experiment": "coordination_window",
+  "metric": "M8 \u2014 Coordination window",
+  "scenarios": 5,
+  "results": [
+    {
+      "scenario": "fast-fault",
+      "window": 0.008,
+      "positive": true
+    },
+    {
+      "scenario": "slow-fault",
+      "window": 0.07500000000000001,
+      "positive": true
+    },
+    {
+      "scenario": "partition",
+      "window": 0.28,
+      "positive": true
+    },
+    {
+      "scenario": "byzantine-delay",
+      "window": 0.67,
+      "positive": true
+    },
+    {
+      "scenario": "worst-case",
+      "window": 7.5,
+      "positive": true
+    }
+  ],
+  "summary": {
+    "all_positive": true,
+    "min_window": 0.008,
+    "max_window": 7.5
+  }
+}

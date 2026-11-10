@@ -1,0 +1,140 @@
+{
+  "manifest_version": "1.0",
+  "project": {
+    "name": "AetherOrchestrate",
+    "provisional": true,
+    "full_title": "AetherOrchestrate: A Falsification-First Investigation of Decentralized Orchestration in the Aether Family",
+    "subtitle": "A Falsification-First Investigation of Task Decomposition, Assignment, Scheduling, Dependency Tracking, and Routing in Multi-Agent Software Ecosystems",
+    "version": "2.0.0",
+    "paper_version": "0.1.0",
+    "type": "research_paper",
+    "status": "formal_architecture_proposal",
+    "release_date": "2026-11-09",
+    "language": "en",
+    "doi": "10.5281/zenodo.24095399",
+    "doi_url": "https://doi.org/10.5281/zenodo.24095399",
+    "record_id": "AETHERORCHESTRATE-02",
+    "dimension": "seventh functional dimension (provisional)",
+    "doi_figshare": "10.6084/m9.figshare.34963687"
+  },
+  "author": {
+    "name": "Samir Baladi",
+    "role": "Interdisciplinary AI Researcher",
+    "affiliation": "Ronin Institute / Rite of Renaissance",
+    "email": "gitdeeper@gmail.com",
+    "orcid": "0009-0003-8903-0029"
+  },
+  "methodology": {
+    "approach": "falsification-first",
+    "prior_assumption": "none",
+    "failure_conditions": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "requirements": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "final_structure": "determined_after_comparison"
+  },
+  "orchestrate_layers": [
+    {
+      "id": "L1",
+      "name": "Decomposition",
+      "question": "How is a goal broken into tasks?",
+      "status": "hypothesis"
+    },
+    {
+      "id": "L2",
+      "name": "Assignment",
+      "question": "Which agent executes each task?",
+      "status": "hypothesis"
+    },
+    {
+      "id": "L3",
+      "name": "Scheduling",
+      "question": "When does each task run?",
+      "status": "hypothesis"
+    },
+    {
+      "id": "L4",
+      "name": "Dependency Tracking",
+      "question": "What are the dependencies between tasks?",
+      "status": "hypothesis"
+    },
+    {
+      "id": "L5",
+      "name": "Routing",
+      "question": "How is each task routed to its executor?",
+      "status": "hypothesis"
+    }
+  ],
+  "propositions": [
+    {
+      "id": "P1",
+      "name": "Determinism of Local Decomposition",
+      "status": "proof_sketch",
+      "machine_checked": false
+    },
+    {
+      "id": "P2",
+      "name": "Irreducible Coordination Window",
+      "status": "proof_sketch",
+      "machine_checked": false
+    }
+  ],
+  "implementation": {
+    "status": "not_built",
+    "package_name": "aetherorchestrate",
+    "package_version": "0.1.0",
+    "pypi_published": false,
+    "modules": 0,
+    "tests": 0,
+    "experiments": 0
+  },
+  "assessment": {
+    "F1": "not_falsified",
+    "F2": "not_falsified_narrowly",
+    "F3": "not_falsified_decentralized_setting",
+    "F4": "not_falsified_with_residuals",
+    "F5": "untested"
+  },
+  "links": {
+    "github": "https://github.com/gitdeeper15/aetherorchestrate",
+    "gitlab": "https://gitlab.com/gitdeeper15/aetherorchestrate",
+    "codeberg": "https://codeberg.org/gitdeeper15/aetherorchestrate",
+    "bitbucket": "https://bitbucket.org/gitdeeper15/aetherorchestrate",
+    "pypi": "https://pypi.org/project/aetherorchestrate/",
+    "zenodo": "https://doi.org/10.5281/zenodo.24095399",
+    "website": "https://aetherorchestrate.netlify.app",
+    "related_aethergit": "https://doi.org/10.5281/zenodo.23966896",
+    "related_aetherflow": "https://doi.org/10.5281/zenodo.23979129",
+    "related_aetherproof": "https://doi.org/10.5281/zenodo.24013124",
+    "related_aethermesh": "https://doi.org/10.5281/zenodo.24038038",
+    "related_aethergovern": "https://doi.org/10.5281/zenodo.24054524",
+    "related_aetherruntime": "https://doi.org/10.5281/zenodo.24078477",
+    "figshare": "https://doi.org/10.6084/m9.figshare.34963687"
+  },
+  "artifacts": {
+    "manuscript": {
+      "path": "PUBLICATION/AetherOrchestrate_Research_Paper.md",
+      "pages": 0,
+      "version": "2.0.0"
+    },
+    "figures_dir": "docs/figures/",
+    "paper_parts_dir": "PAPER_PARTS/"
+  },
+  "real_world_deployment": false,
+  "peer_reviewed": false,
+  "license": {
+    "code": "MIT",
+    "docs": "CC-BY-4.0"
+  }
+}

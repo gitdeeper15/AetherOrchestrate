@@ -1,0 +1,20 @@
+{
+  "experiment": "assignment_fairness",
+  "metric": "M4 \u2014 Assignment fairness (Jain index)",
+  "agents": 10,
+  "tasks": 100,
+  "loads": {
+    "agent-2": 16,
+    "agent-9": 7,
+    "agent-8": 10,
+    "agent-6": 17,
+    "agent-5": 9,
+    "agent-4": 8,
+    "agent-7": 8,
+    "agent-0": 8,
+    "agent-3": 5,
+    "agent-1": 12
+  },
+  "jain_index": 0.8802816901408451,
+  "expected_formula": 0.9174311926605505
+}

@@ -1,0 +1,57 @@
+{
+  "project": "AetherOrchestrate",
+  "version": "2.0.0",
+  "record_id": "AETHERORCHESTRATE-02",
+  "date": "2026-11-09",
+  "status": "formal_architecture_proposal",
+  "dimension": "seventh functional dimension (provisional)",
+  "hypothesis": {
+    "central_question": "Is there a body of task-decomposition, assignment, scheduling, dependency-tracking, and routing requirements for multi-agent software ecosystems that (i) is not already specified by the six existing dimensions, (ii) is not reducible to verification or to governance, (iii) can be specified without reintroducing a central authority, and (iv) yields an observable benefit over existing mechanisms?",
+    "status": "under_investigation"
+  },
+  "formal_artifacts": {
+    "definitions": 4,
+    "propositions": 2,
+    "proposition_status": "proof_sketch",
+    "failure_conditions": 5,
+    "requirements": 6,
+    "orchestrate_layers": 5,
+    "figures": 6,
+    "references": 25,
+    "open_questions": 20,
+    "evaluation_metrics": 9,
+    "baselines": 5,
+    "scenarios": 6,
+    "threats_to_validity": 7
+  },
+  "assessment": {
+    "F1_non_redundancy": "not_falsified",
+    "F2_orthogonality_to_verification": "not_falsified_narrowly",
+    "F3_boundary_with_governance": "not_falsified_decentralized_setting",
+    "F4_decentralizability": "not_falsified_with_residuals",
+    "F5_observable_benefit": "untested"
+  },
+  "implementation": {
+    "status": "not_built",
+    "reason": "v0.1.0 is a specification-level investigation; no implementation is claimed"
+  },
+  "deployment": {
+    "status": "not_evaluated",
+    "reason": "no real-world deployment has been evaluated"
+  },
+  "peer_review": {
+    "status": "not_peer_reviewed",
+    "venue": "preprint (Zenodo, Figshare, OSF)"
+  },
+  "epistemic_status": {
+    "not_falsified_is_not_confirmed": true,
+    "proof_sketch_is_not_proof": true,
+    "argument_only_no_causal_claims": true,
+    "final_structure_undetermined": true
+  },
+  "publication": {
+    "zenodo": "10.5281/zenodo.24095399",
+    "figshare": "10.6084/m9.figshare.34963687",
+    "osf": "to be assigned"
+  }
+}

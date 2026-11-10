@@ -1,0 +1,72 @@
+{
+  "experiment": "decomposition_accuracy",
+  "metric": "M1 \u2014 Decomposition accuracy",
+  "goals_tested": 10,
+  "results": [
+    {
+      "goal": "deecf6ea605c68c1",
+      "task_count": 1,
+      "acyclic": true,
+      "valid": true
+    },
+    {
+      "goal": "d1344f27ff159799",
+      "task_count": 1,
+      "acyclic": true,
+      "valid": true
+    },
+    {
+      "goal": "8a18a7d2062ce236",
+      "task_count": 1,
+      "acyclic": true,
+      "valid": true
+    },
+    {
+      "goal": "24808e9f1c5aa3d9",
+      "task_count": 1,
+      "acyclic": true,
+      "valid": true
+    },
+    {
+      "goal": "105ff388957a3b61",
+      "task_count": 1,
+      "acyclic": true,
+      "valid": true
+    },
+    {
+      "goal": "297308f86c70816d",
+      "task_count": 1,
+      "acyclic": true,
+      "valid": true
+    },
+    {
+      "goal": "cce8fb9bb6ddc4c7",
+      "task_count": 1,
+      "acyclic": true,
+      "valid": true
+    },
+    {
+      "goal": "f6ea0c5df82545b9",
+      "task_count": 1,
+      "acyclic": true,
+      "valid": true
+    },
+    {
+      "goal": "a523e344849cd164",
+      "task_count": 1,
+      "acyclic": true,
+      "valid": true
+    },
+    {
+      "goal": "e7dd39b213cc7216",
+      "task_count": 1,
+      "acyclic": true,
+      "valid": true
+    }
+  ],
+  "summary": {
+    "mean_task_count": 1.0,
+    "all_acyclic": true,
+    "all_valid": true
+  }
+}
