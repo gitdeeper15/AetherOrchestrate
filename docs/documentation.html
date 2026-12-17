@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherOrchestrate v2.0.0 — Documentation</title>
+    <style>
+        :root {
+            --paper: #fdf5f8;
+            --paper-alt: #fce8f0;
+            --ink: #2a1520;
+            --ink-soft: #7a5a6a;
+            --line: #f0dde5;
+            --accent: #8b1a4a;
+            --accent-light: #a8446e;
+            --accent-soft: #fce8f0;
+            --code-bg: #fce8f0;
+            --ok: #2e7d32;
+            --warn: #b26a00;
+            --bad: #b3261e;
+            --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+            --mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+            --maxw: 820px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--serif);
+            font-size: 18px;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+        .navbar { border-bottom: 1px solid var(--line); background: var(--paper); }
+        .nav-container {
+            max-width: var(--maxw); margin: 0 auto;
+            padding: 1.25rem 1.5rem;
+            display: flex; align-items: baseline; justify-content: space-between;
+        }
+        .logo { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+        .nav-links a {
+            font-family: var(--mono); font-size: 0.8rem; color: var(--ink-soft);
+            text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em;
+        }
+        .nav-links a:hover { color: var(--ink); }
+        .nav-links a.active { color: var(--ink); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+        .hero { padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); margin-bottom: 2.5rem; }
+        .hero .badge {
+            font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase;
+            letter-spacing: 0.12em; color: var(--ink-soft); margin-bottom: 1.25rem; display: block;
+        }
+        .hero h1 {
+            font-family: var(--serif); font-size: 2.6rem; font-weight: 700;
+            line-height: 1.15; margin-bottom: 0.75rem; color: var(--accent);
+        }
+        .hero .subtitle { font-style: italic; font-size: 1.2rem; color: var(--ink-soft); margin-bottom: 1rem; }
+        .hero p { color: var(--ink-soft); font-size: 1rem; }
+        section { margin-bottom: 2.5rem; }
+        section h3 {
+            font-family: var(--mono); font-size: 0.8rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent);
+            margin-bottom: 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--line);
+        }
+        .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 520px; }
+        caption { text-align: left; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); padding-bottom: 0.4rem; }
+        th, td { padding: 0.55rem 0.4rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th {
+            font-family: var(--mono); font-size: 0.7rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent);
+        }
+        tbody tr:hover { background: var(--paper-alt); }
+        pre {
+            background: var(--code-bg); padding: 1rem 1.15rem; overflow-x: auto;
+            margin: 1rem 0; font-family: var(--mono); font-size: 0.85rem; line-height: 1.65;
+            border-left: 3px solid var(--accent);
+        }
+        code { font-family: var(--mono); }
+        p code, li code, td code { background: var(--code-bg); padding: 0.08rem 0.35rem; font-size: 0.88em; }
+        a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        a:hover { color: var(--accent-light); }
+        ul { padding-left: 1.4rem; margin-bottom: 1rem; }
+        li { margin: 0.25rem 0; }
+        .toc { list-style: none; padding: 0; margin: 0; }
+        .toc li { padding: 0.4rem 0; border-bottom: 1px dotted var(--line); }
+        .toc a { text-decoration: none; color: var(--ink); }
+        .toc a:hover { color: var(--accent); text-decoration: underline; }
+        .note {
+            border-left: 3px solid var(--accent); padding: 0.75rem 1rem;
+            background: var(--accent-soft); font-size: 0.95rem; color: var(--ink-soft); margin: 1.25rem 0;
+        }
+        .note.warn { border-left-color: var(--warn); background: #fdf6ec; }
+        .note.ok { border-left-color: var(--ok); background: #eef6ee; }
+        .pill {
+            display: inline-block; font-family: var(--mono); font-size: 0.7rem;
+            text-transform: uppercase; letter-spacing: 0.06em;
+            padding: 0.1rem 0.5rem; border-radius: 2px; border: 1px solid var(--line);
+            background: var(--paper-alt); color: var(--ink-soft);
+        }
+        .pill.ok { color: var(--ok); border-color: #cfe3cf; background: #eef6ee; }
+        .pill.warn { color: var(--warn); border-color: #f0dfc0; background: #fdf6ec; }
+        .pill.bad { color: var(--bad); border-color: #eac7c3; background: #fbeeec; }
+        .footer { border-top: 1px solid var(--line); background: #2a1520; color: #f0dde5; padding: 2.5rem 1.5rem 1rem; margin-top: 3rem; }
+        .footer-container {
+            max-width: var(--maxw); margin: 0 auto;
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem;
+        }
+        .footer-brand h3 { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; color: #ffffff; margin-bottom: 0.5rem; }
+        .footer-brand p { font-size: 0.9rem; color: #c0a0b0; line-height: 1.6; }
+        .footer-section h3 {
+            font-family: var(--mono); font-size: 0.75rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.1em; color: #c0a0b0; margin-bottom: 0.75rem;
+        }
+        .footer-section ul { list-style: none; padding: 0; margin: 0; }
+        .footer-section li { margin: 0.3rem 0; }
+        .footer-section a { font-size: 0.9rem; color: #f0dde5; text-decoration: none; }
+        .footer-section a:hover { color: #ffffff; text-decoration: underline; }
+        .footer-bottom {
+            max-width: var(--maxw); margin: 0 auto; padding-top: 1rem;
+            border-top: 1px solid #4a2535; font-family: var(--mono); font-size: 0.72rem;
+            color: #8a6a7a; text-transform: uppercase; letter-spacing: 0.08em;
+        }
+        .footer-bottom a { color: #c0a0b0; text-decoration: none; }
+        .footer-bottom a:hover { color: #ffffff; }
+        @media (max-width: 680px) {
+            body { font-size: 16px; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .footer-container { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" aria-label="Primary">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Aether<span>Orchestrate</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="documentation.html" class="active" aria-current="page">Documentation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <span class="badge">Reference · v2.0.0 · Reference Implementation</span>
+            <h1>Documentation</h1>
+            <p class="subtitle">A complete reference for AetherOrchestrate v2.0.0 — architecture, formal definitions, failure conditions, and reference implementation</p>
+            <p>A research article plus reference implementation (v2.0.0) of the orchestration architecture for the Aether family. The manuscript is published on Zenodo and Figshare. The OSF registration is published. A reference implementation is built (7 modules, 39 tests) and 3 experiments are completed on simulated data. No real-world deployment has been evaluated.</p>
+        </div>
+
+        <section>
+            <h3>Table of Contents</h3>
+            <ul class="toc">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#installation">Installation</a></li>
+                <li><a href="#architecture">Architecture (Five Layers)</a></li>
+                <li><a href="#definitions">Formal Definitions</a></li>
+                <li><a href="#failure-conditions">Failure Conditions (F1–F5)</a></li>
+                <li><a href="#propositions">Propositions (P1–P2)</a></li>
+                <li><a href="#validation">Validation</a></li>
+                <li><a href="#experiments">Experimental Results (v2.0.0)</a></li>
+                <li><a href="#scope">Scope &amp; Limits</a></li>
+                <li><a href="#threats">Threats and Limitations</a></li>
+                <li><a href="#citation">Citation</a></li>
+            </ul>
+        </section>
+
+        <section id="overview">
+            <h3>Overview</h3>
+            <p><strong>AetherOrchestrate</strong> is a structured investigation of whether a decentralized orchestration gap genuinely exists in the Aether family, or whether it is already covered by the existing six dimensions: AetherGit (storage), AetherFlow (integration), AetherProof (verification), AetherMesh (distribution), AetherGovern (governance), and AetherRuntime (runtime assurance). It is the seventh functional dimension (provisional) of the Aether family. <strong>v2.0.0 adds a reference implementation; no real-world deployment is claimed.</strong></p>
+            <div class="table-wrap">
+                <table>
+                    <caption>Project identity</caption>
+                    <thead>
+                        <tr><th scope="col">Field</th><th scope="col">Value</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Full title</td><td>AetherOrchestrate: A Falsification-First Investigation of Decentralized Orchestration in the Aether Family</td></tr>
+                        <tr><td>Subtitle</td><td>A Falsification-First Investigation of Goal Decomposition, Task Assignment, Scheduling, Dependency Tracking, and Routing in Multi-Agent Software Ecosystems</td></tr>
+                        <tr><td>Version</td><td>2.0.0 (paper v0.1.0 + reference implementation)</td></tr>
+                        <tr><td>Stage</td><td>Reference Implementation (preliminary results, simulated)</td></tr>
+                        <tr><td>License</td><td>MIT (code) · CC-BY-4.0 (docs, manuscript)</td></tr>
+                        <tr><td>Domain</td><td>Distributed Systems / Software Engineering / Multi-Agent Coordination</td></tr>
+                        <tr><td>DOI (Zenodo)</td><td>10.5281/zenodo.24095399</td></tr>
+                        <tr><td>DOI (Figshare)</td><td>10.6084/m9.figshare.34963687</td></tr>
+                        <tr><td>OSF</td><td>10.17605/OSF.IO/2F7TZ</td></tr>
+                        <tr><td>PyPI</td><td><span class="pill ok">Published</span></td></tr>
+                        <tr><td>Record ID</td><td>AETHERORCHESTRATE-02</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><em>"AetherOrchestrate is a candidate, not a result."</em></p>
+        </section>
+
+        <section id="installation">
+            <h3>Installation</h3>
+            <div class="note">
+                The PyPI package (<code>2.0.0</code>) is the <strong>reference implementation</strong>. It is <strong>not a production system</strong>. The v0.1.0 paper remains the authoritative hypothesis record.
+            </div>
+            <pre><code># From PyPI (published)
+pip install aetherorchestrate
+
+# From source (development)
+git clone https://github.com/gitdeeper15/aetherorchestrate.git
+cd aetherorchestrate
+pip install -e ".[dev]"
+
+# Run tests
+pytest
+
+# Run experiments
+python experiments/decomposition_accuracy/run.py
+python experiments/assignment_fairness/run.py
+python experiments/coordination_window/run.py
+
+# CLI
+aetherorchestrate info
+aetherorchestrate verify</code></pre>
+            <p>Requires <strong>Python 3.9+</strong>. Runtime dependency: <code>cryptography &gt;= 41.0</code>.</p>
+        </section>
+
+        <section id="architecture">
+            <h3>Architecture — The Five Orchestrate Layers</h3>
+            <div class="note">All of this is <strong>hypothesis</strong>: a specification-level description of what an orchestration dimension might contain.</div>
+            <div class="table-wrap">
+                <table>
+                    <caption>The five layers of AetherOrchestrate</caption>
+                    <thead>
+                        <tr><th scope="col">Layer</th><th scope="col">Question</th><th scope="col">Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>L1 — Decomposition</td><td>How is a goal broken into tasks?</td><td><span class="pill ok">Implemented</span></td></tr>
+                        <tr><td>L2 — Assignment</td><td>Which agent executes each task?</td><td><span class="pill ok">Implemented</span></td></tr>
+                        <tr><td>L3 — Scheduling</td><td>When does each task run?</td><td><span class="pill ok">Implemented</span></td></tr>
+                        <tr><td>L4 — Dependency Tracking</td><td>What are the dependencies between tasks?</td><td><span class="pill ok">Implemented</span></td></tr>
+                        <tr><td>L5 — Routing</td><td>How is each task routed to its executor?</td><td><span class="pill ok">Implemented</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><strong>Coordination lifecycle:</strong> goal → decompose → assign → schedule → route → execute → complete. Each arrow is an append to replicated state.</p>
+            <p><strong>Task state machine:</strong> each state has defined entry and exit conditions; exception transitions represent recovery paths (failure, timeout, revocation).</p>
+        </section>
+
+        <section id="definitions">
+            <h3>Formal Definitions</h3>
+
+            <p><strong>Definition 1 — Goal Decomposition.</strong> A tuple (T, &lt;, κ, Acc) where T is a finite set of tasks, &lt; is a strict partial order (irreflexive and transitive), κ assigns required capabilities, and Acc is an acceptance predicate over completed tasks. A decomposition is well-formed if &lt; is acyclic, κ is total on T, and every task names the goal.</p>
+            <pre>D = (T, &lt;, κ, Acc)</pre>
+
+            <p><strong>Definition 2 — Eligibility and Preferred Assignee.</strong> For agent a and task t, the eligibility predicate is <code>Elig(a, t; S) = [κ(t) ⊆ cap_a(S)] ∧ Auth(a, t; S) ∧ ¬Revoked(a; S)</code>. The preferred assignee is the eligible agent minimizing <code>h(t, a)</code>, where h is a hash function modelled as a random oracle.</p>
+            <pre>Elig(a, t; S) = [κ(t) ⊆ cap_a(S)] ∧ Auth(a, t; S) ∧ ¬Revoked(a; S)
+Assign(t; S) = arg min_{a ∈ E(t; S)} h(t, a)</pre>
+
+            <p><strong>Definition 3 — Dependency Graph.</strong> The dependency graph of S is <code>G(S) = (T(S), E(S), τ)</code>, where T(S) is the set of recorded tasks, E(S) the set of recorded edges, and τ maps edges to types {FS, SS, data}. The materialized graph <code>G*(S)</code> is G(S) minus a deterministic cycle-breaking set ρ(G(S)).</p>
+            <pre>G(S) = (T(S), E(S), τ)
+G*(S) = G(S) \ ρ(G(S))</pre>
+
+            <p><strong>Definition 4 — Coordination Window.</strong> The coordination window at node X for fault φ is <code>Δt_window(X, φ) = t_enforced(X, φ) − t_detect(φ)</code>. It is bounded below by the time to form the corrective record, propagate it, and verify it.</p>
+            <pre>Δt_window(X, φ) ≥ t_form + t_prop(X) + t_queue(X) + t_verify(X)</pre>
+        </section>
+
+        <section id="failure-conditions">
+            <h3>Failure Conditions (F1–F5)</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Falsification status of the five failure conditions</caption>
+                    <thead>
+                        <tr><th scope="col">ID</th><th scope="col">Claim under test</th><th scope="col">Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>F1</td><td>Non-redundancy</td><td><span class="pill warn">Not falsified</span> (R2, R4, R6 partly covered)</td></tr>
+                        <tr><td>F2</td><td>Orthogonality to verification</td><td><span class="pill warn">Not falsified</span> (narrowly)</td></tr>
+                        <tr><td>F3</td><td>Boundary with governance</td><td><span class="pill warn">Not falsified</span> (decentralized setting)</td></tr>
+                        <tr><td>F4</td><td>Decentralizability</td><td><span class="pill warn">Not falsified</span> (with residuals)</td></tr>
+                        <tr><td>F5</td><td>Observable benefit</td><td><span class="pill bad">Untested</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note">"Not falsified" is a weaker status than "confirmed". F5 (observable benefit) remains untested. Neither the implementation nor the simulated experiments promote "not falsified" to "confirmed".</div>
+        </section>
+
+        <section id="propositions">
+            <h3>Propositions (P1–P2)</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Propositions and their proof status</caption>
+                    <thead>
+                        <tr><th scope="col">#</th><th scope="col">Proposition</th><th scope="col">Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>P1</td><td>Determinism of Local Decomposition</td><td><span class="pill warn">Proof sketch</span> (not machine-checked)</td></tr>
+                        <tr><td>P2</td><td>Irreducible Coordination Window</td><td><span class="pill warn">Proof sketch</span> (not machine-checked)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note">Both propositions are stated with proof sketches; neither is machine-checked. They are conditional on assumptions A1–A6 (inherited from AetherMesh) and bear directly on F4 (decentralizability).</div>
+
+            <p><strong>Proposition 1 (restated).</strong> If (a) admission of a decomposition delta is a deterministic function of the delta and its causal closure, and in particular does not read the verifying node's local model; (b) decomposition deltas are inflationary additions to S; and (c) each node selects the canonical decomposition by a deterministic rule, then (1) admission satisfies A6, and (2) once all deltas are delivered, every honest node selects the same canonical decomposition.</p>
+
+            <p><strong>Proposition 2.</strong> In any decentralized coordination protocol, the coordination window at an honest node is bounded below by the time to form the corrective record, propagate it, and verify it. The window is strictly positive.</p>
+
+            <p><strong>Mathematical form (P2).</strong></p>
+            <pre>Δt_window(X, φ) ≥ t_form + t_prop(X) + t_queue(X) + t_verify(X)</pre>
+
+            <p><strong>Jain fairness (M4).</strong></p>
+            <pre>J = (Σ x_i)² / (m · Σ x_i²)   ≈ n / (n + m − 1)</pre>
+        </section>
+
+        <section id="validation">
+            <h3>Validation</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Validation checklist (v2.0.0)</caption>
+                    <thead>
+                        <tr><th scope="col">Check</th><th scope="col">Result</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Formal Definitions</td><td>4 (all defined)</td></tr>
+                        <tr><td>Propositions</td><td>2 (stated with proof sketches)</td></tr>
+                        <tr><td>Failure Conditions</td><td>5 (F1–F5)</td></tr>
+                        <tr><td>Requirements</td><td>6 (R1–R6)</td></tr>
+                        <tr><td>Orchestrate Layers</td><td>5 (Decomposition, Assignment, Scheduling, Dependency Tracking, Routing)</td></tr>
+                        <tr><td>Figures</td><td>6 (all generated)</td></tr>
+                        <tr><td>References</td><td>36 (in paper); 15 (in Zenodo record)</td></tr>
+                        <tr><td>Open Questions</td><td>20 (Q1–Q20)</td></tr>
+                        <tr><td>Evaluation Metrics</td><td>9 (M1–M9)</td></tr>
+                        <tr><td>Baselines</td><td>5 (B1–B5)</td></tr>
+                        <tr><td>Scenarios</td><td>6 (S1–S6)</td></tr>
+                        <tr><td>Threats to Validity</td><td>7</td></tr>
+                        <tr><td>Python Modules</td><td><span class="pill ok">7</span> (reference implementation)</td></tr>
+                        <tr><td>Tests</td><td><span class="pill ok">39 passed</span></td></tr>
+                        <tr><td>Experiments</td><td><span class="pill ok">3/3 completed</span> (simulated)</td></tr>
+                        <tr><td>PyPI Package</td><td><span class="pill ok">Published</span></td></tr>
+                        <tr><td>Real-world deployment</td><td><span class="pill bad">Not evaluated</span></td></tr>
+                        <tr><td>Causal Claims</td><td>None (argument only)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="experiments">
+            <h3>Experimental Results (v2.0.0)</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Results from experiments/*/results.json (simulated data)</caption>
+                    <thead>
+                        <tr><th scope="col">#</th><th scope="col">Experiment</th><th scope="col">Metrics</th><th scope="col">Result</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Decomposition Accuracy</td><td>M1</td><td>10 goals; mean task count = 1.00; all acyclic</td></tr>
+                        <tr><td>2</td><td>Assignment Fairness</td><td>M4</td><td>Jain index = 0.8803 (expected 0.9174; 4% deviation)</td></tr>
+                        <tr><td>3</td><td>Coordination Window</td><td>M8</td><td>5 scenarios; all positive; min 0.008 s, max 7.5 s</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note warn"><strong>Simulation only.</strong> No generalization beyond simulation is claimed. Baselines B1–B5 and scenarios S1–S6 are not evaluated in v2.0.0.</div>
+        </section>
+
+        <section id="scope">
+            <h3>Scope &amp; Limits</h3>
+            <p><strong>What AetherOrchestrate v2.0.0 supports:</strong></p>
+            <ul>
+                <li>A falsification-first methodology with five failure conditions (F1–F5).</li>
+                <li>A comparison of three candidate capabilities (orchestration, governance, runtime assurance).</li>
+                <li>A hypothesized five-layer orchestrate architecture (decomposition, assignment, scheduling, dependency tracking, routing).</li>
+                <li>Two propositions with proof sketches (determinism of local decomposition; irreducible coordination window).</li>
+                <li>An evaluation design that specifies in advance what outcomes would count as failure (M1–M9, B1–B5).</li>
+                <li>Twenty open questions (Q1–Q20).</li>
+                <li><strong>A reference implementation</strong> (7 modules, 39 tests, 3 experiments).</li>
+                <li>Open manuscript (CC-BY-4.0).</li>
+            </ul>
+            <p><strong>What AetherOrchestrate does not support:</strong></p>
+            <ul>
+                <li>Real-world deployment (not evaluated).</li>
+                <li>Causal claims (argument only).</li>
+                <li>Machine-checked proofs (P1–P2 are proof sketches; conditional on A1–A6).</li>
+                <li>Any security property in practice (P1–P2 concern determinism and monotonicity, not resistance to attack).</li>
+                <li>Strong exclusivity (I3′) — requires bounded agreement, not implemented.</li>
+                <li>Completion readiness (I5) — requires verification layer, not implemented.</li>
+                <li>Canonical convergence under full delivery (I7) — requires full-delivery simulation, not implemented.</li>
+                <li>A production-grade system (the reference implementation is preliminary).</li>
+            </ul>
+            <p><strong>Design philosophy.</strong> AetherOrchestrate is a research investigation with a reference implementation, not a production system. Its purpose is to specify an architecture precise enough to be tested against the failure conditions — and to make the limits of that specification explicit. The final project structure (single, dual, triple, or quadruple project) is explicitly left undetermined.</p>
+        </section>
+
+        <section id="threats">
+            <h3>Threats and Limitations</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Selected threats to validity</caption>
+                    <thead>
+                        <tr><th scope="col">ID</th><th scope="col">Threat</th><th scope="col">Mitigation (planned)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>T1</td><td>Construct validity</td><td>Report several metrics; invite independent review</td></tr>
+                        <tr><td>T2</td><td>Internal validity</td><td>Equal tuning budgets; ablations; shared seeds</td></tr>
+                        <tr><td>T3</td><td>External validity</td><td>No real-world deployment; no transfer claimed</td></tr>
+                        <tr><td>T4</td><td>Baseline strength</td><td>Well-documented baselines; external configuration review</td></tr>
+                        <tr><td>T5</td><td>Scenario selection</td><td>Pre-register; independent scenario proposals</td></tr>
+                        <tr><td>T6</td><td>Author bias</td><td>Independent review and replication</td></tr>
+                        <tr><td>T7</td><td>Model assumptions</td><td>Sensitivity runs; state assumptions with every result</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="citation">
+            <h3>Citation</h3>
+            <p><strong>APA (paper):</strong> Baladi, S. (2026). <em>AetherOrchestrate: A Falsification-First Investigation of Decentralized Orchestration in the Aether Family</em> (Version 0.1.0). Zenodo. https://doi.org/10.5281/zenodo.24095399</p>
+            <p><strong>APA (software):</strong> Baladi, S. (2026). <em>AetherOrchestrate v2.0.0: Reference Implementation of the Falsification-First Orchestration Architecture</em> (Version 2.0.0). PyPI. https://pypi.org/project/aetherorchestrate/</p>
+
+            <pre>@techreport{baladi2026aetherorchestrate,
+  author       = {Baladi, Samir},
+  title        = {AetherOrchestrate: A Falsification-First Investigation of
+                  Decentralized Orchestration in the Aether Family},
+  institution  = {Ronin Institute / Rite of Renaissance},
+  type         = {Research Paper},
+  year         = {2026},
+  month        = {November},
+  version      = {0.1.0},
+  doi          = {10.5281/zenodo.24095399},
+  url          = {https://doi.org/10.5281/zenodo.24095399}
+}
+
+@software{baladi2026aetherorchestrate_v2,
+  author       = {Baladi, Samir},
+  title        = {{AetherOrchestrate} v2.0.0: Reference Implementation of the
+                  Falsification-First Orchestration Architecture},
+  year         = {2026},
+  month        = {November},
+  publisher    = {PyPI},
+  version      = {2.0.0},
+  doi          = {10.5281/zenodo.24095399},
+  url          = {https://pypi.org/project/aetherorchestrate/},
+  note         = {Reference implementation. Available via pip install aetherorchestrate.}
+}
+
+@misc{baladi2026aetherorchestrate_figshare,
+  author       = {Baladi, Samir},
+  title        = {AetherOrchestrate: A Falsification-First Investigation of
+                  Decentralized Orchestration in the Aether Family},
+  year         = {2026},
+  month        = nov,
+  publisher    = {Figshare},
+  doi          = {10.6084/m9.figshare.34963687},
+  url          = {https://doi.org/10.6084/m9.figshare.34963687},
+  note         = {Preprint. Archived version of the AetherOrchestrate manuscript.}
+}
+
+@misc{baladi2026aetherorchestrate_osf,
+  author       = {Baladi, Samir},
+  title        = {{AetherOrchestrate: A Falsification-First Investigation of
+                  Decentralized Orchestration in the Aether Family}},
+  year         = {2026},
+  month        = nov,
+  day          = {10},
+  publisher    = {OSF},
+  doi          = {10.17605/OSF.IO/2F7TZ},
+  url          = {https://doi.org/10.17605/OSF.IO/2F7TZ},
+  note         = {OSF Preregistration. Associated project: https://osf.io/8beur}
+}</pre>
+        </section>
+
+        <div class="note">
+            <strong>Status note (v2.0.0):</strong> This is a research article plus reference implementation (v2.0.0) of the orchestration architecture for the Aether family. A reference implementation is built (7 modules, 39 tests) and 3 experiments are completed on simulated data. <strong>No real-world deployment has been evaluated.</strong> F1–F4 are not falsified by the implementation or the experiments, but they are also <strong>not confirmed</strong>. F5 (observable benefit) remains untested. Propositions P1–P2 remain proof sketches (not machine-checked) and are conditional on assumptions A1–A6. The paper is not peer reviewed. <em>AetherOrchestrate is a candidate, not a result.</em>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>AetherOrchestrate</h3>
+                <p>A Falsification-First Investigation of Decentralized Orchestration in the Aether Family. A structured investigation of goal decomposition, task assignment, scheduling, dependency tracking, and routing for multi-agent software ecosystems.</p>
+                <p style="margin-top: 1rem; font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;">Version 2.0.0 · November 2026</p>
+                <p style="margin-top: 0.25rem;"><a href="https://orcid.org/0009-0003-8903-0029">ORCID: 0009-0003-8903-0029</a></p>
+                <p style="margin-top: 0.25rem;"><a href="mailto:gitdeeper@gmail.com">gitdeeper@gmail.com</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="documentation.html">Documentation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Code Repositories</h3>
+                <ul>
+                    <li><a href="https://github.com/gitdeeper15/aetherorchestrate">GitHub (Primary)</a></li>
+                    <li><a href="https://gitlab.com/gitdeeper15/aetherorchestrate">GitLab</a></li>
+                    <li><a href="https://codeberg.org/gitdeeper15/aetherorchestrate">Codeberg</a></li>
+                    <li><a href="https://bitbucket.org/gitdeeper15/aetherorchestrate">Bitbucket</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://pypi.org/project/aetherorchestrate/">PyPI Package</a></li>
+                    <li><a href="https://doi.org/10.5281/zenodo.24095399">Zenodo DOI</a></li>
+                    <li><a href="https://doi.org/10.6084/m9.figshare.34963687">Figshare Preprint</a></li>
+                    <li><a href="https://doi.org/10.17605/OSF.IO/2F7TZ">OSF Registration</a></li>
+                    <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID Profile</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© AetherOrchestrate 2026 | All rights reserved</p>
+            <p style="margin-top: 0.5rem;">
+                <a href="https://github.com/gitdeeper15/aetherorchestrate">GitHub</a> ·
+                <a href="https://pypi.org/project/aetherorchestrate/">PyPI</a> ·
+                <a href="https://doi.org/10.5281/zenodo.24095399">Zenodo</a> ·
+                <a href="https://doi.org/10.6084/m9.figshare.34963687">Figshare</a> ·
+                <a href="https://doi.org/10.17605/OSF.IO/2F7TZ">OSF</a> ·
+                <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

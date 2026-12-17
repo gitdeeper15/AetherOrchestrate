@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherOrchestrate v2.0.0 — Reports &amp; Publications</title>
+    <style>
+        :root {
+            --paper: #fdf5f8;
+            --paper-alt: #fce8f0;
+            --ink: #2a1520;
+            --ink-soft: #7a5a6a;
+            --line: #f0dde5;
+            --accent: #8b1a4a;
+            --accent-light: #a8446e;
+            --accent-soft: #fce8f0;
+            --code-bg: #fce8f0;
+            --ok: #2e7d32;
+            --warn: #b26a00;
+            --bad: #b3261e;
+            --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+            --mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+            --maxw: 820px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--serif);
+            font-size: 18px;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+        .navbar { border-bottom: 1px solid var(--line); background: var(--paper); }
+        .nav-container {
+            max-width: var(--maxw); margin: 0 auto;
+            padding: 1.25rem 1.5rem;
+            display: flex; align-items: baseline; justify-content: space-between;
+        }
+        .logo { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+        .nav-links a {
+            font-family: var(--mono); font-size: 0.8rem; color: var(--ink-soft);
+            text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em;
+        }
+        .nav-links a:hover { color: var(--ink); }
+        .nav-links a.active { color: var(--ink); border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        main { max-width: var(--maxw); margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+        .hero { padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); margin-bottom: 2.5rem; }
+        .hero .badge {
+            font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase;
+            letter-spacing: 0.12em; color: var(--ink-soft); margin-bottom: 1.25rem; display: block;
+        }
+        .hero h1 {
+            font-family: var(--serif); font-size: 2.6rem; font-weight: 700;
+            line-height: 1.15; margin-bottom: 0.75rem; color: var(--accent);
+        }
+        .hero .subtitle { font-style: italic; font-size: 1.2rem; color: var(--ink-soft); margin-bottom: 1rem; }
+        .hero p { color: var(--ink-soft); font-size: 1rem; }
+        section { margin-bottom: 2.5rem; }
+        section h3 {
+            font-family: var(--mono); font-size: 0.8rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent);
+            margin-bottom: 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--line);
+        }
+        .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 1rem; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 520px; }
+        caption { text-align: left; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft); padding-bottom: 0.4rem; }
+        th, td { padding: 0.55rem 0.4rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th {
+            font-family: var(--mono); font-size: 0.7rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent);
+        }
+        tbody tr:hover { background: var(--paper-alt); }
+        pre {
+            background: var(--code-bg); padding: 1rem 1.15rem; overflow-x: auto;
+            margin: 1rem 0; font-family: var(--mono); font-size: 0.85rem; line-height: 1.65;
+            border-left: 3px solid var(--accent);
+        }
+        code { font-family: var(--mono); }
+        p code, li code, td code { background: var(--code-bg); padding: 0.08rem 0.35rem; font-size: 0.88em; }
+        a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        a:hover { color: var(--accent-light); }
+        .resource-list { list-style: none; padding: 0; margin: 0; }
+        .resource-list li { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+        .resource-list li:last-child { border-bottom: none; }
+        .resource-list .resource-name {
+            display: block; font-size: 1.05rem; font-weight: 700;
+            color: var(--accent); text-decoration: none; margin-bottom: 0.15rem;
+        }
+        .resource-list .resource-name:hover { color: var(--accent-light); }
+        .resource-list .resource-desc {
+            display: block; font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.25rem;
+        }
+        .resource-list .resource-url {
+            display: block; font-family: var(--mono); font-size: 0.8rem;
+            color: var(--accent); text-decoration: none; word-break: break-all;
+        }
+        .resource-list .resource-url:hover { color: var(--accent-light); text-decoration: underline; }
+        ul { padding-left: 1.4rem; margin-bottom: 1rem; }
+        li { margin: 0.25rem 0; }
+        .note {
+            border-left: 3px solid var(--accent); padding: 0.75rem 1rem;
+            background: var(--accent-soft); font-size: 0.95rem; color: var(--ink-soft); margin: 1.25rem 0;
+        }
+        .note.warn { border-left-color: var(--warn); background: #fdf6ec; }
+        .note.ok { border-left-color: var(--ok); background: #eef6ee; }
+        .pill {
+            display: inline-block; font-family: var(--mono); font-size: 0.7rem;
+            text-transform: uppercase; letter-spacing: 0.06em;
+            padding: 0.1rem 0.5rem; border-radius: 2px; border: 1px solid var(--line);
+            background: var(--paper-alt); color: var(--ink-soft);
+        }
+        .pill.ok { color: var(--ok); border-color: #cfe3cf; background: #eef6ee; }
+        .pill.warn { color: var(--warn); border-color: #f0dfc0; background: #fdf6ec; }
+        .pill.bad { color: var(--bad); border-color: #eac7c3; background: #fbeeec; }
+        .footer { border-top: 1px solid var(--line); background: #2a1520; color: #f0dde5; padding: 2.5rem 1.5rem 1rem; margin-top: 3rem; }
+        .footer-container {
+            max-width: var(--maxw); margin: 0 auto;
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 2rem;
+        }
+        .footer-brand h3 { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; color: #ffffff; margin-bottom: 0.5rem; }
+        .footer-brand p { font-size: 0.9rem; color: #c0a0b0; line-height: 1.6; }
+        .footer-section h3 {
+            font-family: var(--mono); font-size: 0.75rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.1em; color: #c0a0b0; margin-bottom: 0.75rem;
+        }
+        .footer-section ul { list-style: none; padding: 0; margin: 0; }
+        .footer-section li { margin: 0.3rem 0; }
+        .footer-section a { font-size: 0.9rem; color: #f0dde5; text-decoration: none; }
+        .footer-section a:hover { color: #ffffff; text-decoration: underline; }
+        .footer-bottom {
+            max-width: var(--maxw); margin: 0 auto; padding-top: 1rem;
+            border-top: 1px solid #4a2535; font-family: var(--mono); font-size: 0.72rem;
+            color: #8a6a7a; text-transform: uppercase; letter-spacing: 0.08em;
+        }
+        .footer-bottom a { color: #c0a0b0; text-decoration: none; }
+        .footer-bottom a:hover { color: #ffffff; }
+        @media (max-width: 680px) {
+            body { font-size: 16px; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2rem; }
+            .footer-container { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" aria-label="Primary">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Aether<span>Orchestrate</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="reports.html" class="active" aria-current="page">Reports</a></li>
+                <li><a href="documentation.html">Documentation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <span class="badge">Research Outputs · v2.0.0 · Reference Implementation</span>
+            <h1>Reports</h1>
+            <p class="subtitle">Manuscripts, software record, literature review, and archived publications</p>
+            <p>Access all research outputs and analysis documents for AetherOrchestrate v2.0.0 (paper v0.1.0 + reference implementation v2.0.0).</p>
+        </div>
+
+        <section>
+            <h3>Manuscript &amp; Software Record</h3>
+            <ul class="resource-list">
+                <li>
+                    <a href="https://doi.org/10.5281/zenodo.24095399" class="resource-name">AetherOrchestrate: A Falsification-First Investigation of Decentralized Orchestration in the Aether Family</a>
+                    <span class="resource-desc">Full research paper (Markdown, 36 pages). Zenodo · DOI 10.5281/zenodo.24095399 · v0.1.0.</span>
+                    <a href="https://doi.org/10.5281/zenodo.24095399" class="resource-url">doi.org/10.5281/zenodo.24095399</a>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.6084/m9.figshare.34963687" class="resource-name">Figshare Preprint</a>
+                    <span class="resource-desc">Archived preprint. Figshare · DOI 10.6084/m9.figshare.34963687.</span>
+                    <a href="https://doi.org/10.6084/m9.figshare.34963687" class="resource-url">doi.org/10.6084/m9.figshare.34963687</a>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.17605/OSF.IO/2F7TZ" class="resource-name">OSF Registration</a>
+                    <span class="resource-desc">Preregistration. OSF · DOI 10.17605/OSF.IO/2F7TZ · project osf.io/8beur.</span>
+                    <a href="https://doi.org/10.17605/OSF.IO/2F7TZ" class="resource-url">doi.org/10.17605/OSF.IO/2F7TZ</a>
+                </li>
+                <li>
+                    <a href="https://github.com/gitdeeper15/aetherorchestrate/releases/tag/v2.0.0" class="resource-name">Reference Implementation (v2.0.0)</a>
+                    <span class="resource-desc">7 modules under <code>src/aetherorchestrate/</code> · 39 tests · 3 reproducible experiments (simulated data).</span>
+                    <a href="https://github.com/gitdeeper15/aetherorchestrate/releases/tag/v2.0.0" class="resource-url">github.com/gitdeeper15/aetherorchestrate/releases/tag/v2.0.0</a>
+                </li>
+                <li>
+                    <a href="https://pypi.org/project/aetherorchestrate/" class="resource-name">PyPI Package (v2.0.0)</a>
+                    <span class="resource-desc">aetherorchestrate — reference implementation. <span class="pill ok">Published</span></span>
+                    <a href="https://pypi.org/project/aetherorchestrate/" class="resource-url">pypi.org/project/aetherorchestrate</a>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Formal Documents</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Foundational documents and artifacts</caption>
+                    <thead>
+                        <tr><th scope="col">Document</th><th scope="col">Version</th><th scope="col">Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Research Paper (Markdown)</td><td>0.1.0</td><td>Published (Zenodo)</td></tr>
+                        <tr><td>Figshare Preprint</td><td>0.1.0</td><td>Published (Figshare)</td></tr>
+                        <tr><td>OSF Registration</td><td>0.1.0</td><td>Published (OSF)</td></tr>
+                        <tr><td>Reference Implementation</td><td>2.0.0</td><td><span class="pill ok">Built</span> (7 modules)</td></tr>
+                        <tr><td>Test Suite</td><td>2.0.0</td><td><span class="pill ok">39 passed</span></td></tr>
+                        <tr><td>Experiments</td><td>2.0.0</td><td><span class="pill ok">3/3 completed</span> (simulated)</td></tr>
+                        <tr><td>PyPI Package</td><td>2.0.0</td><td><span class="pill ok">Published</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h3>v2.0.0 at a Glance</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Snapshot of v2.0.0 maturity</caption>
+                    <thead>
+                        <tr><th scope="col">Dimension</th><th scope="col">Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Manuscript (v0.1.0)</td><td>Complete (36 pages)</td></tr>
+                        <tr><td>Implementation</td><td><span class="pill ok">Built</span> · <code>src/aetherorchestrate/</code>, 7 modules</td></tr>
+                        <tr><td>Tests</td><td><span class="pill ok">39 passed</span></td></tr>
+                        <tr><td>Experiments</td><td><span class="pill ok">3/3</span> completed (simulated data)</td></tr>
+                        <tr><td>PyPI package</td><td><span class="pill ok">Published</span></td></tr>
+                        <tr><td>Real-world deployment</td><td><span class="pill bad">Not evaluated</span></td></tr>
+                        <tr><td>Causal claims</td><td>None (argument only)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h3>Propositions</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Propositions and their proof status</caption>
+                    <thead>
+                        <tr><th scope="col">#</th><th scope="col">Proposition</th><th scope="col">Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>P1</td><td>Determinism of Local Decomposition</td><td><span class="pill warn">Proof sketch</span> (not machine-checked)</td></tr>
+                        <tr><td>P2</td><td>Irreducible Coordination Window</td><td><span class="pill warn">Proof sketch</span> (not machine-checked)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note">Both propositions are stated with proof sketches; neither is machine-checked. They are conditional on assumptions A1–A6 (inherited from AetherMesh). They bear directly on F4 (decentralizability).</div>
+        </section>
+
+        <section>
+            <h3>Failure Conditions F1–F5</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Falsification status of the five failure conditions</caption>
+                    <thead>
+                        <tr><th scope="col">ID</th><th scope="col">Claim under test</th><th scope="col">Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>F1</td><td>Non-redundancy</td><td><span class="pill warn">Not falsified</span> (R2, R4, R6 partly covered)</td></tr>
+                        <tr><td>F2</td><td>Orthogonality to verification</td><td><span class="pill warn">Not falsified</span> (narrowly)</td></tr>
+                        <tr><td>F3</td><td>Boundary with governance</td><td><span class="pill warn">Not falsified</span> (decentralized setting)</td></tr>
+                        <tr><td>F4</td><td>Decentralizability</td><td><span class="pill warn">Not falsified</span> (with residuals)</td></tr>
+                        <tr><td>F5</td><td>Observable benefit</td><td><span class="pill bad">Untested</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note">"Not falsified" is a weaker status than "confirmed". F5 (observable benefit) remains untested. Neither the implementation nor the simulated experiments promote "not falsified" to "confirmed".</div>
+        </section>
+
+        <section>
+            <h3>v2.0.0 Experimental Results</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Results from experiments/*/results.json (simulated data)</caption>
+                    <thead>
+                        <tr><th scope="col">#</th><th scope="col">Experiment</th><th scope="col">Metrics</th><th scope="col">Result</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Decomposition Accuracy</td><td>M1</td><td>10 goals; mean task count = 1.00; all acyclic</td></tr>
+                        <tr><td>2</td><td>Assignment Fairness</td><td>M4</td><td>Jain index = 0.8803 (expected 0.9174; 4% deviation)</td></tr>
+                        <tr><td>3</td><td>Coordination Window</td><td>M8</td><td>5 scenarios; all positive; min 0.008 s, max 7.5 s</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note warn"><strong>Simulation only.</strong> No generalization beyond simulation is claimed. Baselines B1–B5 and scenarios S1–S6 are not evaluated in v2.0.0.</div>
+        </section>
+
+        <section>
+            <h3>Literature Review</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Literature areas covered in the v0.1.0 paper</caption>
+                    <thead>
+                        <tr><th scope="col">Area</th><th scope="col">Focus</th><th scope="col">Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Distributed task allocation</td><td>Smith (1980); Gerkey &amp; Matarić (2004)</td><td>Reviewed</td></tr>
+                        <tr><td>DAG scheduling</td><td>Graham (1969); Ullman (1975); Topcuoglu et al. (2002)</td><td>Reviewed</td></tr>
+                        <tr><td>Multi-agent coordination</td><td>Malone &amp; Crowston (1994); Jennings (1996); Wooldridge (2009)</td><td>Reviewed</td></tr>
+                        <tr><td>Consensus and agreement</td><td>Fischer et al. (1985); Lamport (1998); Castro &amp; Liskov (1999)</td><td>Reviewed</td></tr>
+                        <tr><td>CRDTs and coordination avoidance</td><td>Shapiro et al. (2011); Hellerstein &amp; Alvaro (2020)</td><td>Reviewed</td></tr>
+                        <tr><td>Consistent hashing / routing</td><td>Karger et al. (1997); Stoica et al. (2001)</td><td>Reviewed</td></tr>
+                        <tr><td>Information accountability</td><td>Weitzner et al. (2008)</td><td>Reviewed</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h3>Archived Publications</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Archives and mirrors</caption>
+                    <thead>
+                        <tr><th scope="col">Archive</th><th scope="col">DOI / Link</th><th scope="col">Date</th><th scope="col">Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Zenodo (v0.1.0)</td><td>10.5281/zenodo.24095399</td><td>Nov 2026</td><td><span class="pill ok">Published</span></td></tr>
+                        <tr><td>Figshare (v0.1.0)</td><td>10.6084/m9.figshare.34963687</td><td>Nov 2026</td><td><span class="pill ok">Published</span></td></tr>
+                        <tr><td>OSF</td><td>10.17605/OSF.IO/2F7TZ</td><td>Nov 2026</td><td><span class="pill ok">Published</span></td></tr>
+                        <tr><td>OSF Project</td><td>osf.io/8beur</td><td>Nov 2026</td><td><span class="pill ok">Published</span></td></tr>
+                        <tr><td>PyPI</td><td>pypi.org/project/aetherorchestrate</td><td>Nov 2026</td><td><span class="pill ok">Published</span></td></tr>
+                        <tr><td>GitHub</td><td>github.com/gitdeeper15/aetherorchestrate</td><td>Nov 2026</td><td><span class="pill ok">Active</span></td></tr>
+                        <tr><td>GitLab</td><td>gitlab.com/gitdeeper15/aetherorchestrate</td><td>Nov 2026</td><td><span class="pill ok">Active</span></td></tr>
+                        <tr><td>Codeberg</td><td>codeberg.org/gitdeeper15/aetherorchestrate</td><td>Nov 2026</td><td><span class="pill ok">Active</span></td></tr>
+                        <tr><td>Bitbucket</td><td>bitbucket.org/gitdeeper15/aetherorchestrate</td><td>Nov 2026</td><td><span class="pill ok">Active</span></td></tr>
+                        <tr><td>Netlify</td><td>aetherorchestrate.netlify.app</td><td>Nov 2026</td><td><span class="pill ok">Active</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h3>Metadata</h3>
+            <ul class="resource-list">
+                <li>
+                    <a href="https://github.com/gitdeeper15/aetherorchestrate/blob/main/CITATION.cff" class="resource-name">Citation (CFF)</a>
+                    <span class="resource-desc">Citation File Format · includes Zenodo, Figshare, and OSF DOIs.</span>
+                    <a href="https://github.com/gitdeeper15/aetherorchestrate/blob/main/CITATION.cff" class="resource-url">github.com/gitdeeper15/aetherorchestrate/blob/main/CITATION.cff</a>
+                </li>
+                <li>
+                    <a href="https://github.com/gitdeeper15/aetherorchestrate/blob/main/manifest.json" class="resource-name">Manifest (JSON)</a>
+                    <span class="resource-desc">Project manifest · version and DOI.</span>
+                    <a href="https://github.com/gitdeeper15/aetherorchestrate/blob/main/manifest.json" class="resource-url">github.com/gitdeeper15/aetherorchestrate/blob/main/manifest.json</a>
+                </li>
+                <li>
+                    <a href="https://github.com/gitdeeper15/aetherorchestrate/blob/main/INVENTORY.md" class="resource-name">Inventory (MD)</a>
+                    <span class="resource-desc">Complete project inventory.</span>
+                    <a href="https://github.com/gitdeeper15/aetherorchestrate/blob/main/INVENTORY.md" class="resource-url">github.com/gitdeeper15/aetherorchestrate/blob/main/INVENTORY.md</a>
+                </li>
+                <li>
+                    <a href="https://github.com/gitdeeper15/aetherorchestrate/blob/main/v2.0.0/RESULTS.md" class="resource-name">v2.0.0 Evaluation Report</a>
+                    <span class="resource-desc">Full evaluation report for v2.0.0.</span>
+                    <a href="https://github.com/gitdeeper15/aetherorchestrate/blob/main/v2.0.0/RESULTS.md" class="resource-url">github.com/gitdeeper15/aetherorchestrate/blob/main/v2.0.0/RESULTS.md</a>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Version History</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Released versions</caption>
+                    <thead>
+                        <tr><th scope="col">Version</th><th scope="col">Release</th><th scope="col">Focus</th><th scope="col">Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>v2.0.0</td><td>2026-11-10</td><td>Reference implementation: 7 modules, 39 tests, 3 experiments</td><td><span class="pill ok">Released</span></td></tr>
+                        <tr><td>v0.1.0</td><td>2026-11-09</td><td>Formalization: 5 failure conditions, 5 layers, 2 propositions, 20 open questions</td><td><span class="pill ok">Released</span></td></tr>
+                        <tr><td><em>planned</em></td><td>2027+</td><td>Real-world evaluation; comparison against baselines B1–B5</td><td><span class="pill warn">Not executed</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h3>Citation &amp; License</h3>
+            <p><strong>APA (paper):</strong> Baladi, S. (2026). <em>AetherOrchestrate: A Falsification-First Investigation of Decentralized Orchestration in the Aether Family</em> (Version 0.1.0). Zenodo. https://doi.org/10.5281/zenodo.24095399</p>
+            <p><strong>APA (software):</strong> Baladi, S. (2026). <em>AetherOrchestrate v2.0.0: Reference Implementation of the Falsification-First Orchestration Architecture</em> (Version 2.0.0). PyPI. https://pypi.org/project/aetherorchestrate/</p>
+            <p><strong>License:</strong> MIT (code) · CC-BY-4.0 (docs, manuscript, figures)</p>
+
+            <h3 style="margin-top: 1.5rem;">BibTeX</h3>
+            <pre><code>@techreport{baladi2026aetherorchestrate,
+  author       = {Baladi, Samir},
+  title        = {AetherOrchestrate: A Falsification-First Investigation of Decentralized Orchestration in the Aether Family},
+  institution  = {Ronin Institute / Rite of Renaissance},
+  type         = {Research Paper},
+  year         = {2026},
+  month        = {November},
+  version      = {0.1.0},
+  doi          = {10.5281/zenodo.24095399},
+  url          = {https://doi.org/10.5281/zenodo.24095399},
+  note         = {Formal Architecture Proposal --- No implementation claimed.}
+}
+
+@software{baladi2026aetherorchestrate_v2,
+  author       = {Baladi, Samir},
+  title        = {{AetherOrchestrate} v2.0.0: Reference Implementation of the Falsification-First Orchestration Architecture},
+  year         = {2026},
+  month        = {November},
+  publisher    = {PyPI},
+  version      = {2.0.0},
+  doi          = {10.5281/zenodo.24095399},
+  url          = {https://pypi.org/project/aetherorchestrate/},
+  note         = {Reference implementation. Available via pip install aetherorchestrate.}
+}</code></pre>
+        </section>
+
+        <section>
+            <h3>Threats to Validity (Summary)</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Selected threats to validity</caption>
+                    <thead>
+                        <tr><th scope="col">ID</th><th scope="col">Threat</th><th scope="col">Mitigation (planned)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>T1</td><td>Construct validity</td><td>Report several metrics; invite independent review</td></tr>
+                        <tr><td>T2</td><td>Internal validity</td><td>Equal tuning budgets; ablations; shared seeds</td></tr>
+                        <tr><td>T3</td><td>External validity</td><td>No real-world deployment; no transfer claimed</td></tr>
+                        <tr><td>T4</td><td>Baseline strength</td><td>Well-documented baselines; external configuration review</td></tr>
+                        <tr><td>T5</td><td>Scenario selection</td><td>Pre-register; independent scenario proposals</td></tr>
+                        <tr><td>T6</td><td>Author bias</td><td>Independent review and replication</td></tr>
+                        <tr><td>T7</td><td>Model assumptions</td><td>Sensitivity runs; state assumptions with every result</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="note">
+            <strong>Status note (v2.0.0):</strong> This is a research article plus reference implementation (v2.0.0) of the orchestration architecture for the Aether family. A reference implementation is built (7 modules, 39 tests) and 3 experiments are completed on simulated data. <strong>No real-world deployment has been evaluated.</strong> F1–F4 are not falsified by the implementation or the experiments, but they are also <strong>not confirmed</strong>. F5 (observable benefit) remains untested. Propositions P1–P2 remain proof sketches (not machine-checked) and are conditional on assumptions A1–A6. The paper is not peer reviewed. <em>AetherOrchestrate is a candidate, not a result.</em>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>AetherOrchestrate</h3>
+                <p>A Falsification-First Investigation of Decentralized Orchestration in the Aether Family. A structured investigation of goal decomposition, task assignment, scheduling, dependency tracking, and routing for multi-agent software ecosystems.</p>
+                <p style="margin-top: 1rem; font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;">Version 2.0.0 · November 2026</p>
+                <p style="margin-top: 0.25rem;"><a href="https://orcid.org/0009-0003-8903-0029">ORCID: 0009-0003-8903-0029</a></p>
+                <p style="margin-top: 0.25rem;"><a href="mailto:gitdeeper@gmail.com">gitdeeper@gmail.com</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="reports.html">Reports</a></li>
+                    <li><a href="documentation.html">Documentation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Code Repositories</h3>
+                <ul>
+                    <li><a href="https://github.com/gitdeeper15/aetherorchestrate">GitHub (Primary)</a></li>
+                    <li><a href="https://gitlab.com/gitdeeper15/aetherorchestrate">GitLab</a></li>
+                    <li><a href="https://codeberg.org/gitdeeper15/aetherorchestrate">Codeberg</a></li>
+                    <li><a href="https://bitbucket.org/gitdeeper15/aetherorchestrate">Bitbucket</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="https://pypi.org/project/aetherorchestrate/">PyPI Package</a></li>
+                    <li><a href="https://doi.org/10.5281/zenodo.24095399">Zenodo DOI</a></li>
+                    <li><a href="https://doi.org/10.6084/m9.figshare.34963687">Figshare Preprint</a></li>
+                    <li><a href="https://doi.org/10.17605/OSF.IO/2F7TZ">OSF Registration</a></li>
+                    <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID Profile</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© AetherOrchestrate 2026 | All rights reserved</p>
+            <p style="margin-top: 0.5rem;">
+                <a href="https://github.com/gitdeeper15/aetherorchestrate">GitHub</a> ·
+                <a href="https://pypi.org/project/aetherorchestrate/">PyPI</a> ·
+                <a href="https://doi.org/10.5281/zenodo.24095399">Zenodo</a> ·
+                <a href="https://doi.org/10.6084/m9.figshare.34963687">Figshare</a> ·
+                <a href="https://doi.org/10.17605/OSF.IO/2F7TZ">OSF</a> ·
+                <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
