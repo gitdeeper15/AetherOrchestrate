@@ -23,15 +23,15 @@
 [![Figshare](https://img.shields.io/badge/Figshare-Published-blue)](https://doi.org/10.6084/m9.figshare.34963687)
 [![OSF](https://img.shields.io/badge/OSF-Published-blue)](https://doi.org/10.17605/OSF.IO/2F7TZ)
 [![Record ID](https://img.shields.io/badge/Record%20ID-AETHERORCHESTRATE--02-informational)](https://doi.org/10.5281/zenodo.24095399)
-[![Website](https://img.shields.io/badge/Website-aetherorchestrate.netlify.app-00C7B7?logo=netlify&logoColor=white)](https://aetherorchestrate.netlify.app)
-[![Aether Family](https://img.shields.io/badge/Aether%20Family-7%20dimensions-purple)](https://aetherorchestrate.netlify.app)
+[![Website](https://img.shields.io/badge/Website-gitdeeper15.github.io%2FAetherOrchestrate-00C7B7)](https://gitdeeper15.github.io/AetherOrchestrate/)
+[![Aether Family](https://img.shields.io/badge/Aether%20Family-7%20dimensions-purple)](https://gitdeeper15.github.io/AetherOrchestrate/)
 
 <br>
 
 **[📄 Paper (Zenodo)](https://doi.org/10.5281/zenodo.24095399)** ·
 **[📑 Preprint (Figshare)](https://doi.org/10.6084/m9.figshare.34963687)** ·
 **[📋 OSF Registration](https://doi.org/10.17605/OSF.IO/2F7TZ)** ·
-**[🌐 Website](https://aetherorchestrate.netlify.app)** ·
+**[🌐 Website (primary)](https://gitdeeper15.github.io/AetherOrchestrate/)** · **[🌐 Website (backup)](https://aetherorchestrate.netlify.app/)** ·
 **[📦 Releases](https://github.com/gitdeeper15/aetherorchestrate/releases)** ·
 **[📖 Citation](#-citation)**
 
@@ -427,7 +427,8 @@ Full statements are in Section 10 of the [paper](https://doi.org/10.5281/zenodo.
 | **Zenodo** | [10.5281/zenodo.24095399](https://doi.org/10.5281/zenodo.24095399) | Citable DOI, paper archive | ✅ Published |
 | **Figshare** | [10.6084/m9.figshare.34963687](https://doi.org/10.6084/m9.figshare.34963687) | Preprint archive | ✅ Published |
 | **OSF** | [10.17605/OSF.IO/2F7TZ](https://doi.org/10.17605/OSF.IO/2F7TZ) · [project](https://osf.io/8beur) | Registration | ✅ Published |
-| **Website** | [aetherorchestrate.netlify.app](https://aetherorchestrate.netlify.app) | Live documentation | ✅ Active |
+| **Website (primary)** | [gitdeeper15.github.io/AetherOrchestrate](https://gitdeeper15.github.io/AetherOrchestrate/) | GitHub Pages (primary) | ✅ Active |
+| **Website (backup)** | [aetherorchestrate.netlify.app](https://aetherorchestrate.netlify.app/) | Netlify (backup) | ✅ Active |
 | **ORCID** | [0009-0003-8903-0029](https://orcid.org/0009-0003-8903-0029) | Author identity | ✅ Active |
 
 ---
@@ -576,7 +577,8 @@ AetherOrchestrate/
 | 🔗 **ORCID** | [0009-0003-8903-0029](https://orcid.org/0009-0003-8903-0029) |
 | 🐙 **GitHub** | [gitdeeper15/aetherorchestrate](https://github.com/gitdeeper15/aetherorchestrate) |
 | 📄 **Figshare** | [10.6084/m9.figshare.34963687](https://doi.org/10.6084/m9.figshare.34963687) |
-| 🌐 **Official Site** | [aetherorchestrate.netlify.app](https://aetherorchestrate.netlify.app) |
+| 🌐 **Official Site (primary)** | [gitdeeper15.github.io/AetherOrchestrate](https://gitdeeper15.github.io/AetherOrchestrate/) |
+| 🌐 **Official Site (backup)** | [aetherorchestrate.netlify.app](https://aetherorchestrate.netlify.app/) |
 
 ---
 
@@ -619,7 +621,7 @@ copies or substantial portions of the Software.
 [Zenodo](https://doi.org/10.5281/zenodo.24095399) ·
 [Figshare](https://doi.org/10.6084/m9.figshare.34963687) ·
 [OSF](https://doi.org/10.17605/OSF.IO/2F7TZ) ·
-[Website](https://aetherorchestrate.netlify.app) ·
+[Website (primary)](https://gitdeeper15.github.io/AetherOrchestrate/) · [Website (backup)](https://aetherorchestrate.netlify.app/) ·
 [GitHub](https://github.com/gitdeeper15/aetherorchestrate)
 
 </div>
